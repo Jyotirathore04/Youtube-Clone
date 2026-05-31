@@ -3,6 +3,15 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  background-color: white;
+  border-bottom-width:1px ;
+  border-bottom-style:solid;
+  z-index:100;
+  border-bottom-color:rgb(231, 223, 223);
 }
 
 .left-section{
@@ -25,6 +34,7 @@
   align-items: center;
   justify-content: space-between;
   margin-right: 20px;
+  flex-shrink:0;
 }
 
 .hamburger-logo{
@@ -46,8 +56,10 @@
   border-width:1px;
   border-color:rgb(192,192,192);
   border-radius: 2px;
+  width:0;
   box-shadow: inset 1px 2px 5px rgba(0,0,0,0.5);
 }
+
 .search-bar:placeholder-shown{
    font-family: Roboto , Arial;
    font-size:16px;
@@ -62,6 +74,39 @@
   border-width:1px ;
   margin-left:-1px;
   margin-right:10px;
+  position: relative;
+}
+.search-icon:hover .tooltip,
+.voice-search-icon:hover .tooltip,
+.upload-icon-container:hover .tooltip,
+.youtube-app-container:hover .tooltip{
+   opacity: 1;
+}
+
+.tooltip{
+  position: absolute;
+  background-color: grey;
+  color:whitesmoke;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  border-radius:2px;
+  font-size:12px;
+  padding-left:8px;
+  bottom:-30px;
+  padding-right:8px;
+  opacity:0;
+  transition:opacity 0.15s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.search-icon,
+.voice-search-icon,
+.upload-icon-container,
+.youtube-app-container{
+  position:relative;
+  display: flex;
+  align-items: center;
 }
 
 .voice-search-icon{
@@ -74,6 +119,7 @@
 .search-button{
   height:25px;
   margin-top:4px;
+
 }
 
 .voice-search-button{
@@ -90,9 +136,30 @@
    height:32px;
    border-radius:16px;
 }
+
 .youtube-app-icon{
   height:24px;
 }
+
 .notification-icon{
   height:24px;
+}
+
+.notification-icon-container{
+  position: relative;
+}
+
+.notification-count{
+  position: absolute;
+  background-color: red;
+  color:black;
+  top:-2px;
+  font-size:11px;
+  padding-left:5px;
+  padding-right:5px;
+  padding-top:2px;
+  padding-bottom:2px;
+  border-radius:10px;
+  right:-5px;
+  font-family: Arial, Helvetica, sans-serif;
 }
